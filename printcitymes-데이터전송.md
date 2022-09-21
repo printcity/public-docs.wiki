@@ -1,6 +1,10 @@
 주문이 생성되면 다음의 경로로 전송됩니다.
-https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderCreate
-```json
+
+```http
+POST https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderCreate
+```
+
+```json5
 {
   "specVersion": 0,
   // orderID
@@ -250,12 +254,20 @@ https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderCreate
 ```
 
 주문의 상태가 변경되면 전송됩니다.
-https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderUpdateStatus
-```json
+
+```http
+POST https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderUpdateStatus
+```
+
+```json5
 {
+    // 주문번호
     "orderNumber": "EC-220921-962118",
+    // 주문상태
     "orderStatus": 610,
+    // 변경자
     "legacyUserId":"e99993",
+    // 사이트
     "siteCode": "EC",
     "siteText": "이카드"
 }
