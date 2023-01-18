@@ -309,7 +309,7 @@ POST https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderUpdateStatus
 }
 ```
 
-## 주문상태 (OrderStatus)
+### 주문상태 (OrderStatus)
 ```json5
 0,   // 대기
 200, // 파일점검완료
@@ -338,4 +338,265 @@ POST https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderUpdateStatus
 902, // 배치 보류
 903, // 직접 보류
 999  // 취소됨
+```
+
+
+## 판생성
+판 생성될때 전송됩니다.
+
+```http
+POST https://printcitymes.wepnp.com/API/v1/external/panapi/PanCreate
+```
+
+```json5
+{
+  "pan": {
+    // 판번호
+    "number": "CIGOO-230118-0010",
+    // 판제목
+    "title": "일반지 명함/무광코팅-양면/스노우화이트-250g/양면8도/200매",
+    // 제품코드
+    "productCode": "MP_GNC",
+    // 제품이름
+    "productText": "일반지 명함",
+    // 재질코드
+    "materialCode": "MT_SNW-250",
+    // 재질이름
+    "materialText": "스노우화이트-250g",
+    // 종이사이즈코드
+    "paperSizeCode": "PS_B23",
+    // 종이사이즈이름
+    "paperSizeText": "사륙2절-760x545",
+    // 종이사이즈 가로세로
+    "paperSizeWidth": 760.0,
+    "paperSizeHeight": 545.0,
+    // 코팅코드
+    "coatingCode": "CT_MT-4",
+    // 코팅이름
+    "coatingText": "무광코팅-양면",
+    // 주문사이즈코드
+    "orderSizeCode": "SZ_CUSTOM",
+    // 주문사이즈이름
+    "orderSizeText": "별사이즈",
+    // 컬러도수코드
+    "colorCode": "CL_44",
+    // 컬러도수이름
+    "colorText": "양면8도",
+    // 인쇄기코드
+    "printingMachineCode": "PM_RYO-002",
+    // 인쇄기이름
+    "printingMachineText": "Ryobi 760",
+    // CTP코드
+    "ctpMachineCode": "CM_01",
+    // CTP이름
+    "ctpMachineText": "CTP 머신 1",
+    // 우선순위코드
+    "priorityCode": "PR_03",
+    // 우선순위이름
+    "priorityText": "심야판",
+    // 판매출
+    "totalAmount": 308299.96,
+    // 재작업비용
+    "reworkTotalAmount": 0.0,
+    // none
+    "frontMaskCount": 0,
+    "backMaskCount": 0,
+    // none
+    "isBooklet": false,
+    // 돈땡여부
+    "isDonddang": false,
+    // 양면여부
+    "isDoubleSide": true,
+    // 판수량
+    "sheets": 200,
+    // none
+    "sheetsFactor": 200,
+    // none
+    "lossRate": 0.0,
+    // 메모
+    "memo": null,
+    // 뒷면칼선 사용여부
+    "hasDomusong": false,
+    // 독판여부
+    "isSingle": false,
+    // 가상판여부
+    "isVirtual": false,
+    // None = 0, // 인쇄안함 Offset = 10, // 옵셋인쇄 Master = 20, // 마스터인쇄 Digital = 30, // 디지털인쇄 Plotter = 40, // 실사출력
+    "printingKind": 10,
+    // panid
+    "id": 819498,
+    // 취소여부
+    "isCanceled": false,
+    // none
+    "panCancelReason": 0,
+    // none
+    "isSubcontract": false,
+    // 판생성자
+    "creatorUniqueName": "jm9060",
+    "creatorFullName": "박신",
+    "creatorLegacyId": "d02021",
+    // 마지막 수정자
+    "modifierUniqueName": "f00202",
+    "modifierFullName": "유형주 양경일",
+    "modifierLegacyId": "F00202",
+    "lastModifiedDate": "2023-01-18T08:40:06.747+09:00",
+    // 임포지션일자
+    "impositionDate": "2023-01-17T23:14:59.69+09:00",
+    // 파일생성일자
+    "fileCreatedDate": "2023-01-17T23:16:36.413+09:00",
+    // 판출고일자
+    "expectedDoneDate": "2023-01-18T00:00:00+09:00",
+    // 판생성일
+    "createdDate": "2023-01-17T23:13:37.377+09:00",
+    // 취소일자
+    "cancelDate": null,
+    // 판상태 (아래 참조)
+    "panStatus": 1999,
+    // 에러메시지
+    "errorMessage": null,
+    // none
+    "isPanDataUploaded": true,
+    // 생산 or 하청
+    "subContracts": [
+      {
+        // 생산종류
+        "subContractKindCode": "SK_COT",
+        "subContractKindText": "코팅",
+        // 생산시설
+        "subContractCompanyCode": "SC_S2132",
+        "subContractCompanyText": "(주)프린트시티양면무광코팅"
+      },
+      {
+        "subContractKindCode": "SK_CTP",
+        "subContractKindText": "CTP",
+        "subContractCompanyCode": "SC_S1620",
+        "subContractCompanyText": "(주)프린트시티출력 760"
+      },
+      {
+        "subContractKindCode": "SK_CUT",
+        "subContractKindText": "재단",
+        "subContractCompanyCode": "SC_S1681",
+        "subContractCompanyText": "(주)프린트시티재단"
+      },
+      {
+        "subContractKindCode": "SK_PRT",
+        "subContractKindText": "인쇄",
+        "subContractCompanyCode": "SC_S1643",
+        "subContractCompanyText": "(주)프린트시티 760 일반"
+      }
+    ]
+  },
+  // 임포지션
+  "impositions": [
+    {
+      "id": 14342314,
+      // 주문사이트
+      "orderLineSiteCode": "PT",
+      // 주문번호
+      "orderLineNumber": "PT-230117-567180",
+      // 주문 원래사이트 번호
+      "orderLineOriginNumber": "PTH-230117-08068-01-01",
+      // 판번호
+      "panNumber": "CIGOO-230118-0010",
+      // 주문그룹의 몇번째 건인지 (0부터시작)
+      "caseIndex": 0,
+      // 주문수량
+      "sheets": 200,
+      // 주문의 페이지수 (단면1 양면2)
+      "pageCount": 2,
+      // 객체생성일
+      "createdDate": "2023-01-17T23:14:59.997+09:00"
+    },
+    {
+      "id": 14342315,
+      "orderLineSiteCode": "PT",
+      "orderLineNumber": "PT-230117-567181",
+      "orderLineOriginNumber": "PTH-230117-08068-01-02",
+      "panNumber": "CIGOO-230118-0010",
+      "caseIndex": 1,
+      "sheets": 200,
+      "pageCount": 2,
+      "createdDate": "2023-01-17T23:15:00+09:00"
+    },
+    ...
+  ]
+}
+```
+
+## 판상태변경
+판의 상태가 변경되면 전송됩니다.
+
+```http
+POST https://printcitymes.wepnp.com/API/v1/external/panapi/PanUpdateStatus
+```
+
+```json5
+{
+    // 판번호
+    "panNumber": "CIGOO-230118-0010",
+    // 판상태
+    "panStatus": 3999,
+    // 주문상태
+    "orderStatus": 520,
+    // 변경자
+    "legacyUserId": "e99993",
+    // 인쇄기코드(인쇄완료일때만)
+    "printMachineCode": "",
+    // 재단기코드 (재단완료일때만)
+    "cuttingMachineCode": "",
+    // 코팅기코드 (코팅완료일때만)
+    "coatingMachineCode": "",
+    // 도무송기계코드 (도무송완료일때만)
+    "domusongMachineCode": "",
+}
+```
+
+
+### 판상태 (PanStatus)
+```json5
+1000, // 임포지션 시작됨
+1200, // 판데이터 수정됨
+1890, // 가상판 작업중
+1950, // 판파일 생성에러
+1960, // 판파일 요청
+1999, // 임포지션 완료
+2000, // 출력 시작됨
+2999, // 출력 완료
+3000, // 인쇄 시작됨
+3500, // 인쇄 앞면완료
+3501, // 인쇄 뒷면완료
+3999, // 인쇄 완료
+4000, // 판후가공 시작됨
+4100, // 판코팅 시작됨
+4199, // 판코팅 완료
+4200, // 판부분코팅 시작됨
+4299, // 판부분코팅 완료
+4300, // 판에폭엠보 시작됨
+4399, // 판에폭엠보 완료
+4400, // 판도무송 시작됨
+4499, // 판도무송 완료
+4500, // 판반칼 시작됨
+4599, // 판반칼 완료
+4999, // 판후가공 완료
+5000, // 재단 시작됨
+5999, // 재단 완료
+6000, // 후가공 시작됨
+6999, // 후가공 완료
+9999, // 취소됨
+10000, // 삭제됨
+```
+
+
+## 판취소
+판이 취소되면 전송됩니다.
+
+```http
+POST https://printcitymes.wepnp.com/API/v1/external/panapi/PanCancel
+```
+
+```json5
+{
+    // 판번호
+    "panNumber": "CIGOO-230118-0010"
+}
 ```
