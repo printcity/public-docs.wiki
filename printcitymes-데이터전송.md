@@ -2,6 +2,8 @@
 ## 주문생성
 주문이 생성되면 다음의 경로로 전송됩니다.
 
+오버로드에 새로 사이트를 등록하면 전송합니다. 다음과같이 `https://printcitymes.wepnp.com/API/v1/external` URL을 등록하면 아래와 같은 고정된 경로로 전송됩니다.
+
 ```http
 POST https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderCreate
 ```
