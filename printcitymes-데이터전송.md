@@ -350,11 +350,20 @@ POST https://printcitymes.wepnp.com/API/v1/external/orderapi/OrderUpdateStatus
 POST https://printcitymes.wepnp.com/API/v1/external/panapi/PanCreate
 ```
 
+## 판수정
+판 수정될때 전송됩니다.
+
+```http
+POST https://printcitymes.wepnp.com/API/v1/external/panapi/PanUpdate
+```
+
 ```json5
 {
   "pan": {
     // 판번호
     "number": "CIGOO-230118-0010",
+    "groupNumber": "CIGOO-230118-0010",
+    
     // 판제목
     "title": "일반지 명함/무광코팅-양면/스노우화이트-250g/양면8도/200매",
     // 제품코드
